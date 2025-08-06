@@ -10,7 +10,13 @@
   "content_scripts": [
     {
       "matches": ["https://takeuforward.org/*"],
-      "js": ["problems.js", "content.js"]
+      "js": ["content.js"] 
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["problems.js"],
+      "matches": ["https://takeuforward.org/*"]
     }
   ],
   "action": {

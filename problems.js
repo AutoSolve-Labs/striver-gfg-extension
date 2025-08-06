@@ -1,4 +1,4 @@
-const problemLinks = {
+export const problemLinks = {
   "Patterns": {
     "leetcode": null,
     "gfg": "https://www.geeksforgeeks.org/problems/print-pattern/1"
@@ -1472,3 +1472,4 @@ const problemLinks = {
     "gfg": "https://www.geeksforgeeks.org/problems/trie-insert-and-search0651/1"
   }
 }
+
