@@ -1,4 +1,12 @@
 export const problemLinks = {
+  "User Input / Output": {
+    "leetcode": null,
+    "gfg": "https://www.geeksforgeeks.org/problems/c-input-output2432/1"
+  },
+  "If Else statements": {
+    "leetcode": null,
+    "gfg": "https://www.geeksforgeeks.org/problems/c-if-else-decision-making4138/1"
+  },
   "Patterns": {
     "leetcode": null,
     "gfg": "https://www.geeksforgeeks.org/problems/print-pattern/1"
