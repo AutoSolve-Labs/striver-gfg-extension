@@ -18,7 +18,31 @@ const gfgSVG = `
   </svg>
 `;
 
-// Helper functions
+// Simple similarity by common words
+function similarity(a, b) {
+  const setA = new Set(a.toLowerCase().split(/\W+/));
+  const setB = new Set(b.toLowerCase().split(/\W+/));
+  let match = 0;
+  setA.forEach(word => {
+    if (setB.has(word)) match++;
+  });
+  return match / Math.max(setA.size, setB.size);
+}
+
+function getBestMatch(name, problemLinks) {
+  let bestKey = null;
+  let bestScore = 0;
+  for (const key of Object.keys(problemLinks)) {
+    const score = similarity(name, key);
+    if (score > bestScore) {
+      bestScore = score;
+      bestKey = key;
+    }
+  }
+  // Only return if match score is reasonably high
+  return bestScore >= 0.4 ? problemLinks[bestKey] : null;
+}
+
 function createLinkIcon(href, svg) {
   return `
     <div class="flex justify-center" style="display: flex; flex-direction: column;">
@@ -30,23 +54,22 @@ function createLinkIcon(href, svg) {
 }
 
 function createProblemCell(problem) {
-  const leetcodeLink = problem.leetcode ? createLinkIcon(problem.leetcode, leetcodeSVG) : "";
-  const gfgLink = problem.gfg ? createLinkIcon(problem.gfg, gfgSVG) : "";
+  const leetcodeLink = problem["leetcode"] ? createLinkIcon(problem["leetcode"], leetcodeSVG) : "";
+  const gfgLink = problem["gfg"] ? createLinkIcon(problem["gfg"], gfgSVG) : "";
   return leetcodeLink + gfgLink;
 }
 
 async function injectJs(rows) {
   const { problemLinks } = await import(chrome.runtime.getURL("problems.js"));
-
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
     const problemName = row.children[1]?.innerText.trim();
     const targetTd = row.children[5];
+    if (!problemName || !targetTd || problemName=="Practice") continue;
 
-    const problem = problemLinks[problemName];
+    const problem = getBestMatch(problemName, problemLinks);
     if (!problem) continue;
-
-    targetTd.innerHTML = createProblemCell(problem);
+    if(targetTd.innerText!="Practice")targetTd.innerHTML = createProblemCell(problem);
   }
 }
 

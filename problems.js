@@ -589,7 +589,7 @@ export const problemLinks = {
   },
   "LFU cache": {
     "leetcode": "https://leetcode.com/problems/lfu-cache/",
-    "gfg": "https://www.geeksforgeeks.org/problems/lfu-cache/1"
+    "gfg": "https://www.geeksforgeeks.org/problems/lfu-cache-1665050355/1"
   },
   "Longest Substring Without Repeating Characters": {
     "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
@@ -776,7 +776,7 @@ export const problemLinks = {
     "gfg": "https://www.geeksforgeeks.org/problems/zigzag-tree-traversal/1"
   },
   "Boundary Traversal": {
-    "leetcode": null,
+    "leetcode": "https://leetcode.com/problems/boundary-of-binary-tree/description/",
     "gfg": "https://www.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1"
   },
   "Vertical Order Traversal": {
@@ -1472,4 +1472,3 @@ export const problemLinks = {
     "gfg": "https://www.geeksforgeeks.org/problems/trie-insert-and-search0651/1"
   }
 }
-
