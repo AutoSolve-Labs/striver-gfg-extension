@@ -4,6 +4,8 @@ For each tr, replace the 6th <td> (i.e., index 5) with the following content:
     For GFG, set the href to hashmap[problem["gfg"]].
     For LeetCode, set the href to hashmap[problem["leetcode"]].
 
+you will find problem in 2nd td gfg
+
 
 Here is the 6th td code
 

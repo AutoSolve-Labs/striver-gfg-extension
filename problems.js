@@ -1,4 +1,4 @@
-{
+const problemLinks = {
   "Patterns": {
     "leetcode": null,
     "gfg": "https://www.geeksforgeeks.org/problems/print-pattern/1"

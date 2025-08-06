@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Striver's DSA Sheet Links Restorer",
+  "version": "1.0",
+  "description": "Restores the missing LeetCode and GeeksforGeeks links on Striver's A2Z DSA Sheet.",
+  "permissions": [
+    "scripting",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://takeuforward.org/*"],
+      "js": ["problems.js", "content.js"]
+    }
+  ],
+  "action": {
+  "default_popup": "popup.html"
+  }
+}
